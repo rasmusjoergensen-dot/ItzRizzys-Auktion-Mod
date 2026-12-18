@@ -10,3 +10,6 @@ Menü: Auktion erstellen | Design
 - Anti-Snipe: Gebot in den letzten 10 s setzt den Timer wieder auf 10 s (settings.json).
 - HUD mit Item, Höchstgebot und Countdown. Farben + HUD-Position im Design-Menü.
 - settings.json: config/itzrizzys_auction_mod/settings.json (patterns, blacklist, Anti-Snipe, Schnellwahl-Zeiten)
+
+HUD: Taste J wechselt die Größe (Klein / Groß in der Mitte / Vollbild in der Mitte). Standard: Groß.
+Im Design-Menü gibt es eine 8-Sekunden-Vorschau.

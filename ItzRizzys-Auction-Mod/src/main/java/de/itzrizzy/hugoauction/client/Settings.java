@@ -19,7 +19,8 @@ public class Settings {
 
     public static class Data {
         public boolean hudEnabled = true;
-        public int hudX = 2, hudY = 30;            // Position in Prozent
+        public int hudX = 2, hudY = 30;            // Position in Prozent (nur Klein)
+        public int hudMode = 1;                    // 0 = Klein, 1 = Groß (Mitte), 2 = Vollbild (Mitte)
         public boolean autoAnnounce = true;        // Ansagen automatisch in den Chat schreiben
         public boolean addSamePlayer = true;       // mehrere Zahlungen vom selben Spieler addieren
         public int antiSnipeWindowSec = 10;        // Gebot in den letzten X Sekunden ...

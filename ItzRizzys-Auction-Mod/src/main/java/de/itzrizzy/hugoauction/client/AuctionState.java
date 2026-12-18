@@ -20,6 +20,7 @@ public class AuctionState {
     public static long minBid, highBid, endAt;
     public static String highBidder;
     static final Map<String, Long> paid = new HashMap<>();
+    public static final java.util.ArrayList<String> history = new java.util.ArrayList<>();
 
     // ------------------------------------------------------------ Helpers
     static Minecraft mc() { return Minecraft.getInstance(); }
@@ -80,7 +81,7 @@ public class AuctionState {
 
     // ------------------------------------------------------------ Steuerung
     public static void start(ItemStack stack, long min, long sec) {
-        item = stack.copy(); minBid = min; highBid = 0; highBidder = null; paid.clear();
+        item = stack.copy(); minBid = min; highBid = 0; highBidder = null; paid.clear(); history.clear();
         endAt = System.currentTimeMillis() + sec * 1000;
         running = true;
         announce("[Auktion] " + itemText() + " | Mindestgebot " + fmt(min) + " | Dauer " + time(sec * 1000) + " | Gebot = /pay " + me() + " <Betrag>");
@@ -154,6 +155,8 @@ public class AuctionState {
         String prev = highBidder;
         long prevPaid = prev == null ? 0 : paid.getOrDefault(prev, 0L);
         highBidder = player; highBid = bid;
+        history.add(0, player + "  " + fmt(bid));
+        while (history.size() > 6) history.remove(history.size() - 1);
         if (prev != null && !prev.equalsIgnoreCase(player) && prevPaid > 0) {
             paid.put(prev, 0L);
             refundPrompt(prev, prevPaid, "überboten");
