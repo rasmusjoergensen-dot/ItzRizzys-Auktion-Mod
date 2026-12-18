@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "id": "itzrizzys_auction_mod",
+  "version": "${version}",
+  "name": "ItzRizzy's Auction Mod",
+  "description": "Auktionshaus mit Chest-GUI, Anti-Snipe und Config. Made by ItzRizzy_",
+  "authors": ["ItzRizzy_"],
+  "license": "MIT",
+  "environment": "*",
+  "entrypoints": { "main": ["de.itzrizzy.hugoauction.AuctionMod"],
+    "client": ["de.itzrizzy.hugoauction.client.AuctionModClient"] },
+  "depends": {
+    "fabricloader": ">=0.18.0",
+    "minecraft": "1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
